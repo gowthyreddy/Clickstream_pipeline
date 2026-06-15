@@ -1,0 +1,10 @@
+.env
+gcp_credentials.json
+data/
+
+__pycache__/
+*.pyc
+*.pyo
+
+logs/
+*.log

@@ -1,0 +1,17 @@
+from google.cloud import bigquery
+from google.oauth2 import service_account
+from dotenv import load_dotenv
+import os
+load_dotenv()  # Load environment variables from .env file
+CREDENTIALS_PATH = os.getenv("GCP_CREDENTIALS_PATH", "gcp_credentials.json")
+PROJECT_ID       = os.getenv("GCP_PROJECT_ID")
+
+credentials = service_account.Credentials.from_service_account_file(CREDENTIALS_PATH)
+client      = bigquery.Client(project=PROJECT_ID, credentials=credentials)
+
+# Run a simple test query
+query  = "SELECT current_timestamp() as now"
+result = client.query(query).result()
+
+for row in result:
+    print(f"✅ Connected to BigQuery! Server time: {row.now}")

@@ -1,0 +1,28 @@
+version: 2
+
+sources:
+  - name: otto_raw
+    database: otto-pipeline-491004
+    schema: otto_raw
+    tables:
+      - name: events_raw
+        description: "Raw OTTO events loaded from MongoDB. One row per event."
+        columns:
+          - name: session_id
+            description: "Unique session identifier"
+            tests:
+              - not_null
+          - name: aid
+            description: "Article/item ID"
+            tests:
+              - not_null
+          - name: ts
+            description: "Unix timestamp in milliseconds"
+            tests:
+              - not_null
+          - name: event_type
+            description: "Type of event"
+            tests:
+              - not_null
+              - accepted_values:
+                  values: ["clicks", "carts", "orders"]
